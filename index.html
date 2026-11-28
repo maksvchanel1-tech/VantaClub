@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060A09">
+  <title>VANTA — Esports Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" data-view="home" aria-label="VANTA home">VANTA<span>.</span></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <button class="nav-link active" data-view="home">HOME</button>
+      <button class="nav-link" data-view="roster">ROSTER</button>
+      <button class="nav-link" data-view="matches">MATCHES</button>
+      <button class="nav-link" data-view="shop">SHOP</button>
+    </nav>
+    <div class="header-actions">
+      <button class="join-button" id="joinOpen">JOIN TEAM <span>↗</span></button>
+      <div class="language-picker">
+        <button class="language-toggle" id="languageToggle" aria-label="Выбрать язык" aria-expanded="false" aria-haspopup="true"><span class="language-glyph" aria-hidden="true">文A</span><span id="languageCurrent">EN</span><span class="language-chevron">⌄</span></button>
+        <div class="language-menu" id="languageMenu" role="menu" aria-label="Выбор языка">
+          <button type="button" class="language-option selected" data-language="en" role="menuitem"><span>English</span><small>EN</small></button>
+          <button type="button" class="language-option" data-language="ru" role="menuitem"><span>Русский</span><small>RU</small></button>
+        </div>
+      </div>
+      <button class="profile-chip" id="profileOpen" aria-label="Открыть профиль">
+        <span class="mini-avatar">NV</span><span class="profile-chip-copy"><strong id="headerNick">n0va</strong><small><i class="status-dot"></i><span id="headerStatus">В сети</span></small></span>
+      </button>
+      <button class="cart-button" id="cartOpen" aria-label="Открыть корзину"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 9H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span class="cart-count" id="cartCount">0</span></button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="view active" id="homeView" data-section="home">
+      <div class="hero-frame">
+        <div class="hero-grid"></div><div class="watermark">V</div>
+        <span class="edge-label edge-left">EST. MMXX</span><span class="edge-label edge-right">EUROPEAN ESPORTS CLUB</span>
+        <div class="hero-content">
+          <div class="eyebrow"><span class="live-dot"></span> INDEPENDENT ESPORTS ORGANIZATION</div>
+          <p class="hero-kicker">NO SECOND PLACE</p>
+          <h1>PLAY<br><span>WITHOUT</span><br>LIMITS<span class="period">.</span></h1>
+          <p class="hero-season">SEASON 04 — 2025 <span class="tiny-line"></span> EUROPE / CIS</p>
+          <div class="hero-bottom"><p>Built for the ones<br>who never settle.</p><button class="text-link" data-go="roster">SCROLL TO EXPLORE <span>↓</span></button></div>
+        </div>
+        <div class="hero-index">01 / 04</div>
+      </div>
+      <div class="home-footer"><span>VANTA / ESPORTS CLUB</span><span>SCROLL TO DISCOVER <b>↓</b></span></div>
+      <div class="home-cards">
+        <button class="feature-card" data-go="roster"><span class="feature-num">01 — PEOPLE</span><strong>Meet the roster<span>↗</span></strong><small>FOUR MINDS. ONE PURPOSE.</small></button>
+        <button class="feature-card" data-go="matches"><span class="feature-num">02 — SCHEDULE</span><strong>Next match<span>↗</span></strong><small>THE NEXT CHAPTER STARTS HERE.</small></button>
+        <button class="feature-card" data-go="shop"><span class="feature-num">03 — GOODS</span><strong>VANTA supply<span>↗</span></strong><small>MADE FOR THE LONG GAME.</small></button>
+      </div>
+      <div class="ticker"><div>NO SECOND PLACE <span>✳</span> PLAY WITHOUT LIMITS <span>✳</span> VANTA ESPORTS <span>✳</span> NO SECOND PLACE <span>✳</span> PLAY WITHOUT LIMITS <span>✳</span> VANTA ESPORTS <span>✳</span></div></div>
+    </section>
+
+    <section class="view" id="rosterView" data-section="roster">
+      <div class="section-heading"><div><p class="eyebrow">THE PEOPLE BEHIND THE PLAY</p><h2>THE <span>ROSTER</span></h2></div><div class="section-note">FOUR PLAYERS. ONE STANDARD.<br>EST. 2020 — EUROPE</div></div>
+      <div class="roster-grid" id="rosterGrid"></div>
+      <div class="roster-bottom"><span class="mono">CURRENTLY RECRUITING</span><button class="outline-button" id="rosterJoin">FIND YOUR PLACE <span>↗</span></button></div>
+    </section>
+
+    <section class="view" id="matchesView" data-section="matches">
+      <div class="section-heading"><div><p class="eyebrow">EVERY ROUND IS A STATEMENT</p><h2>MATCH <span>LOG</span></h2></div><div class="section-note">SEASON 04 / 2025<br>ALL TIMES CET</div></div>
+      <div class="filter-row"><div class="segmented"><button class="filter-button active" data-filter="upcoming">UPCOMING <span>03</span></button><button class="filter-button" data-filter="completed">COMPLETED <span>02</span></button></div><span class="mono">VANTA / COMPETITIVE</span></div>
+      <div class="match-list" id="matchList"></div>
+    </section>
+
+    <section class="view" id="shopView" data-section="shop">
+      <div class="section-heading"><div><p class="eyebrow">OFFICIAL CLUB GOODS</p><h2>VANTA <span>SUPPLY</span></h2></div><div class="section-note">SMALL RUNS.<br>BUILT TO LAST.</div></div>
+      <div class="shop-intro"><span>01 — 03 / SEASON FOUR DROP</span><p>Uniform for the ones who<br><em>play without limits.</em></p><span>FREE SHIPPING ON ORDERS OVER €100</span></div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#home" data-view="home">VANTA<span>.</span></a><span>INDEPENDENT BY DESIGN. UNLIMITED BY NATURE.</span><span>© VANTA ESPORTS 2025</span></footer>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="profileDrawer" aria-label="Профиль игрока" aria-hidden="true">
+    <div class="drawer-head"><div><span class="eyebrow">PLAYER PROFILE</span><h3>YOUR <span>SPACE</span></h3></div><button class="icon-close" data-close aria-label="Закрыть">×</button></div>
+    <div class="player-profile-card"><div class="profile-art"><span class="profile-big">N</span><span class="rank-pill">DIAMOND III</span></div><div class="profile-ident"><span class="mini-avatar large">NV</span><div><h4 id="drawerNick">n0va</h4><span><i class="status-dot"></i><span id="drawerStatusLabel">В сети</span></span></div><span class="profile-edit-tag">VANTA MEMBER</span></div><div class="profile-stats"><div><strong>284</strong><small>WINS</small></div><div><strong>68<span>%</span></strong><small>WIN RATE</small></div><div><strong>1.42</strong><small>K / D</small></div></div></div>
+    <label class="field-label" for="nicknameInput">IN-GAME NAME</label><div class="input-row"><input id="nicknameInput" maxlength="18" value="n0va" autocomplete="off"><button class="save-nick" id="saveNick">SAVE</button></div>
+    <span class="field-label status-label">PRESENCE</span><div class="status-options"><button class="status-option selected" data-status="В сети"><i></i>ONLINE</button><button class="status-option" data-status="В игре"><i></i>IN GAME</button><button class="status-option" data-status="Не беспокоить"><i></i>BUSY</button></div>
+    <div class="drawer-foot"><span>MEMBER SINCE 2021</span><span>VANTA ID / #00482</span></div>
+  </aside>
+
+  <aside class="drawer cart-drawer" id="cartDrawer" aria-label="Корзина" aria-hidden="true">
+    <div class="drawer-head"><div><span class="eyebrow">YOUR SELECTION</span><h3>THE <span>CRATE</span></h3></div><button class="icon-close" data-close aria-label="Закрыть">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-summary"><div><span>SUBTOTAL</span><strong id="cartTotal">€0.00</strong></div><p>Shipping & taxes calculated at checkout.</p><button class="checkout-button" id="checkoutButton">CHECKOUT <span>↗</span></button><button class="continue-shopping" id="continueShopping">CONTINUE SHOPPING</button></div>
+  </aside>
+
+  <div class="modal-wrap" id="joinModal" aria-hidden="true"><div class="modal-backdrop" data-modal-close></div><section class="modal-card join-modal" role="dialog" aria-modal="true" aria-labelledby="joinTitle"><button class="icon-close modal-x" data-modal-close aria-label="Закрыть">×</button><p class="eyebrow">THE NEXT MOVE IS YOURS</p><h2 id="joinTitle">JOIN THE<br><span>ROSTER</span><b>↗</b></h2><p class="modal-copy">Tell us how you play. We'll take it from here.</p><form id="joinForm"><label>GAMER TAG<input name="nickname" placeholder="Your in-game name" required maxlength="24"></label><label>TELEGRAM<input name="telegram" placeholder="@username" required></label><div class="form-split"><label>DISCIPLINE<select name="discipline" required><option value="" disabled selected>Select game</option><option>Counter-Strike 2</option><option>Valorant</option><option>Dota 2</option><option>Other</option></select></label><label>RATING<input name="rating" placeholder="e.g. 2,400 ELO" required></label></div><button class="checkout-button" type="submit">SEND APPLICATION <span>↗</span></button></form><span class="modal-legal">NO SECOND PLACE. NO SHORTCUTS.</span></section></div>
+
+  <div class="modal-wrap" id="dossierModal" aria-hidden="true"><div class="modal-backdrop" data-modal-close></div><section class="modal-card dossier-modal" role="dialog" aria-modal="true"><button class="icon-close modal-x" data-modal-close aria-label="Закрыть">×</button><div id="dossierContent"></div></section></div>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
